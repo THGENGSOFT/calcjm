@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Calculadora JM Plásticos</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<header>
+    <div class="header-content">
+        <h1>JM PLÁSTICOS</h1>
+        
+        <div class="controls">
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="🔍 Buscar (Ex: 3545, 4x4, Preta)..." onkeyup="filterProducts()">
+            </div>
+            <button class="btn-reset" onclick="resetForm()">🗑️ Limpar</button>
+        </div>
+    </div>
+</header>
+
+<div class="print-header">
+    <div class="print-logo-area">
+        <img src="assets/img/logo.png" alt="Logo JM" onerror="this.style.display='none'">
+        <div class="company-info">
+            <h2>MMB REPRESENTAÇÕES</h2>
+            <p>Representante: Thiago Fagundes</p>
+            <p>Tel/WhatsApp: (41) 9.8784-0087</p>
+            <p>Email: comercial@mmbrepresentacoes.com.br</p>
+        </div>
+    </div>
+    <div class="print-meta">
+        <h3>PEDIDO DE VENDA - JM PLÁSTICOS</h3>
+        <p id="print-date">Data: --/--/----</p>
+    </div>
+</div>
+
+<div class="container" id="app">
+    </div>
+
+<div class="print-summary">
+    <div class="print-row">
+        <span>Total Itens:</span>
+        <strong id="print-total-volumes">0</strong>
+    </div>
+    <div class="print-row big">
+        <span>TOTAL GERAL:</span>
+        <strong id="print-total-final">R$ 0,00</strong>
+    </div>
+    <div style="font-size: 10px; text-align: right; margin-top: 5px;">
+        *Valores sujeitos a IPI conforme faturamento.
+    </div>
+</div>
+
+<div id="imageModal" class="image-modal" onclick="closeImage()">
+    <span class="close-modal">&times;</span>
+    <img class="modal-content" id="img01">
+</div>
+
+<div class="total-bar">
+    <div class="totals-group">
+        <div class="total-item">
+            <span>Qtd Total</span>
+            <strong id="grand-total-volumes">0</strong>
+        </div>
+        <div class="total-item">
+            <span>TOTAL PEDIDO</span>
+            <strong id="grand-total-final">R$ 0,00</strong>
+        </div>
+    </div>
+    <div class="action-group">
+        <button class="btn-print" onclick="printOrder()">
+            🖨️ <span class="mobile-hide">Imprimir</span>
+        </button>
+        <button class="btn-whatsapp" onclick="generateWhatsApp()">
+            📱 <span>Enviar</span>
+        </button>
+    </div>
+</div>
+
+<script src="assets/js/script.js" defer></script>
+
+</body>
+</html>
